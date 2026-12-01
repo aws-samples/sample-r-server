@@ -670,12 +670,12 @@ Parameters:
     Type: String
     AllowedPattern: .+
     Description: "Posit Workbench: https://docs.posit.co/ide/server-pro/admin/getting_started/installation/installation.html#download-and-install"
-    Default: https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2026.11.0-203-amd64.deb
+    Default: https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2026.11.1-204-amd64.deb
   RStudioDesktopURL:
     Type: String
     AllowedPattern: .+
     Description: "RStudio Desktop Pro: https://docs.posit.co/ide/user/download.html#direct-downloads-commercial"
-    Default: https://download1.rstudio.org/electron/jammy/amd64/rstudio-2026.11.0-203-amd64.deb
+    Default: https://download1.rstudio.org/electron/jammy/amd64/rstudio-2026.11.1-204-amd64.deb
   PositronURL:
     Type: String
     AllowedPattern: .+
@@ -1369,6 +1369,7 @@ Resources:
                 [Unit]
                 Description=Create DCV virtual session
                 After=default.target network.target
+                Requires=dcvserver.service
 
                 [Service]
                 ExecStart=/opt/dcv/dcv-virtual-session.sh
@@ -1427,6 +1428,7 @@ Resources:
 
                 apt-get update -q
                 apt-get upgrade -q -y
+                apt-get autoremove -q -y
 
                 # Add DCV ports
                 if (systemctl status ufw | grep -q Loaded); then
